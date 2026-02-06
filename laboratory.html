@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratory | City Care Hospital</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #eaf3ff, #f7fbff);
+      color: #1f2937;
+    }
+
+    /* ===== Header (Same as Home) ===== */
+   header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(30,58,138,0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.6px;
+    }
+
+    /* ===== Navigation Bar ===== */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
+      transition: width 0.35s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .profile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #e0ecff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2563eb;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-icon:hover {
+      transform: scale(1.08);
+    }
+
+    /* ===== Main Theme ===== */
+    main {
+      padding: 4rem 9%;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      margin-bottom: 1.6rem;
+      color: #1e40af;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 70px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #3b82f6, #93c5fd);
+    }
+
+    /* ===== Overview ===== */
+    .overview {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .overview p {
+      line-height: 1.85;
+      color: #334155;
+      font-size: 1rem;
+    }
+
+    .overview img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 12px 24px rgba(59,130,246,0.25);
+    }
+
+    /* ===== Cards (Same as Home) ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff, #f1f7ff);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(37,99,235,0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #93c5fd);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 22px 45px rgba(37,99,235,0.4);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      color: #1e3a8a;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ===== Feature Lists ===== */
+    ul {
+      list-style: none;
+      padding: 0;
+      color: #334155;
+    }
+
+    ul li {
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      margin-top: 5rem;
+      padding: 1.6rem;
+      background: linear-gradient(90deg, #e0ecff, #f0f7ff);
+      color: #1e3a8a;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="healthcare.jpg" alt="Hospital Logo">
+    <h1>City Care Hospital</h1>
+  </div>
+
+    <nav>
+    
+    <a href="homepg.html">Home</a>
+     <a href="about.html">About Us</a>
+    <a href="laboratory.html">Laboratory</a>
+    <a href="achivements.html">Achievements</a>
+    <a href="auth.html" class="profile-icon">👤</a>
+  </nav>
+</header>
+
+<main>
+
+  <h2 class="section-title">Laboratory Overview</h2>
+
+  <section class="overview">
+    <div>
+      <p>
+        The laboratory operates as a Smart Digital Laboratory,
+         integrating advanced medical technology with streamlined patient services. 
+         Its core diagnostic capabilities include biochemistry analyzers for automated blood and urine testing,
+          hematology analyzers featuring AI-assisted detection for complete blood counts, 
+          and high-resolution digital X-ray and CT/MRI systems designed for high-speed, accurate diagnosis. 
+          Beyond the technical hardware, the facility prioritizes patient convenience through 
+          a digital infrastructure that allows for online test booking, access to PDF reports via a secure patient dashboard, 
+          and automated notifications through SMS and email. These operations are underpinned by rigorous Quality &
+           Safety Standards, including NABL-compliant processes, daily equipment calibration, 
+           and strict sterilization protocols managed by experienced laboratory professionals.
+
+      </p>
+    </div>
+    <img src="laboratory.webp">
+  </section>
+
+  <h2 class="section-title">Advanced Technology & Equipment</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="biochem.jpg">
+      <h3>Biochemistry Analyzer</h3>
+      <p>Automated blood and urine testing with high accuracy.</p>
+    </div>
+
+    <div class="card">
+      <img src="hematology.jpg">
+      <h3>Hematology Analyzer</h3>
+      <p>Complete blood count with AI-assisted detection.</p>
+    </div>
+
+    <div class="card">
+      <img src="xray.webp">
+      <h3>Digital X-Ray</h3>
+      <p>Low radiation, high-resolution imaging system.</p>
+    </div>
+
+    <div class="card">
+      <img src="mri.webp">
+      <h3>CT / MRI Scan</h3>
+      <p>High-speed scanning for accurate diagnosis.</p>
+    </div>
+  
+
+  <div class="card">
+  <img src="microbio.jpg">
+  <h3>Microbiology Lab</h3>
+  <p>Advanced culture and sensitivity testing for infectious diseases.</p>
+</div>
+
+<div class="card">
+  <img src="pathology.webp">
+  <h3>Pathology Services</h3>
+  <p>Histopathology and cytology analysis with digital reporting.</p>
+</div>
+
+<div class="card">
+  <img src="dna.webp">
+  <h3>Molecular & Genetic Testing</h3>
+  <p>DNA-based diagnostics for early disease detection.</p>
+</div>
+
+<div class="card">
+  <img src="ultrasound-scan.webp">
+  <h3>Ultrasound Imaging</h3>
+  <p>Real-time imaging for obstetric and abdominal diagnostics.</p>
+</div>
+
+</div>
+  <h2 class="section-title">Smart Digital Laboratory</h2>
+  <ul>
+    <li>✔ Online test booking</li>
+    <li>✔ Digital lab reports (PDF)</li>
+    <li>✔ Reports available in patient dashboard</li>
+    <li>✔ SMS & email report notifications</li>
+  </ul>
+
+  <h2 class="section-title">Quality & Safety Standards</h2>
+  <ul>
+    <li>✔ NABL-compliant laboratory processes</li>
+    <li>✔ Daily equipment calibration</li>
+    <li>✔ Strict sterilization protocols</li>
+    <li>✔ Experienced lab professionals</li>
+  </ul>
+
+</main>
+
+<footer>
+  © 2026 City Care Hospital | Advanced Laboratory Services
+</footer>
+
+</body>
+</html>

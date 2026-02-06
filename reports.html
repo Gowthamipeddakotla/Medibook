@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Reports | City Care Hospital</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f9ff;
+      color: #1f2937;
+    }
+
+   /* ===== Header ===== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(30,58,138,0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo h1 {
+      font-size: 1.55rem;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
+      transition: width 0.35s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+    /* ===== Main ===== */
+    main {
+      padding: 3rem 8%;
+    }
+
+    h2 {
+      color: #1e40af;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== Filters ===== */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filters select,
+    .filters input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Reports Table ===== */
+    .reports-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .reports-table th,
+    .reports-table td {
+      padding: 14px;
+      text-align: left;
+    }
+
+    .reports-table th {
+      background: #e0ecff;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+
+    .reports-table tr:not(:last-child) {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .status {
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .completed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pending {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .action-btn:hover {
+      background: #1e40af;
+    }
+
+  /* ===== Footer ===== */
+footer{
+  margin-top:4rem;
+  padding:1.5rem;
+  background:#e0ecff;
+  text-align:center;
+  font-size:.85rem;
+  color:#1e3a8a;
+}
+  </style>
+</head>
+
+<body>
+
+
+<header>
+  <div class="logo">
+    <img src="healthcare.jpg" alt="Hospital Logo">
+    <h1>City Care Hospital</h1>
+  </div>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="patient-home.html">Appointments</a>
+    <a href="reports.html">Reports</a>
+    <a href="prescription.html">Prescriptions</a>
+    <a href="bills.html">Bills</a>
+    <a href="homepg.html">Logout</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Your Medical Reports</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <select>
+      <option>All Report Types</option>
+      <option>Lab Reports</option>
+      <option>Radiology</option>
+    </select>
+
+    <input type="date">
+    <select>
+      <option>Status</option>
+      <option>Completed</option>
+      <option>Pending</option>
+    </select>
+  </div>
+
+  <!-- Reports Table -->
+  <table class="reports-table">
+    <thead>
+      <tr>
+        <th>Report Name</th>
+        <th>Department</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Complete Blood Count</td>
+        <td>Laboratory</td>
+        <td>12 Feb 2026</td>
+        <td><span class="status completed">Completed</span></td>
+        <td><button class="action-btn">View</button></td>
+      </tr>
+
+      <tr>
+        <td>Blood Sugar (FBS)</td>
+        <td>Laboratory</td>
+        <td>10 Feb 2026</td>
+        <td><span class="status completed">Completed</span></td>
+        <td><button class="action-btn">Download</button></td>
+      </tr>
+
+      <tr>
+        <td>Chest X-Ray</td>
+        <td>Radiology</td>
+        <td>14 Feb 2026</td>
+        <td><span class="status pending">Pending</span></td>
+        <td><button class="action-btn">Track</button></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<footer>
+  © 2026 City Care Hospital | Digital Patient Reports
+</footer>
+
+<!-- Page data for dashboard (machine-readable summary) -->
+<script id="page-data" type="application/json">
+{
+  "reports_count": 3,
+  "reports": [
+    { "name": "Complete Blood Count", "dept": "Laboratory", "date": "12 Feb 2026", "status": "Completed" },
+    { "name": "Blood Sugar (FBS)", "dept": "Laboratory", "date": "10 Feb 2026", "status": "Completed" },
+    { "name": "Chest X-Ray", "dept": "Radiology", "date": "14 Feb 2026", "status": "Pending" }
+  ]
+}
+</script>
+
+</body>
+</html>

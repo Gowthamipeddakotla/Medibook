@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment | City Care Hospital</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f9ff;
+      color: #1f2937;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(30,58,138,0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo h1 {
+      font-size: 1.55rem;
+      margin: 0;
+    }
+
+    nav a {
+      color: #eef2ff;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 600;
+    }
+
+    main {
+      padding: 2rem 8%;
+    }
+
+    .doctor-card {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      align-items: center;
+    }
+
+    .doctor-card img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .doctor-info h2 {
+      margin: 0 0 0.5rem;
+      color: #1e3a8a;
+    }
+
+    .doctor-info p {
+      margin: 0.25rem 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .form-section {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .form-section h3 {
+      margin-top: 0;
+      color: #1e40af;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 0.5rem 0 1rem;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .slot {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #2563eb;
+      color: #2563eb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    .slot.selected {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .confirm-btn:hover {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="logo">
+    <img src="healthcare.jpg" alt="Hospital Logo">
+    <h1>City Care Hospital</h1>
+  </div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="reports.html">Reports</a>
+    <a href="prescription.html">Prescriptions</a>
+    <a href="bills.html">Bills</a>
+    <a href="homepg.html">Logout</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Doctor Info -->
+  <div class="doctor-card">
+    <img id="docImg" src="">
+    <div class="doctor-info">
+      <h2 id="docName"></h2>
+      <p id="docDept"></p>
+      <p id="docTime"></p>
+    </div>
+  </div>
+
+  <!-- Appointment Form -->
+  <div class="form-section">
+    <h3>Patient ID</h3>
+    <input type="text" id="patientId" readonly placeholder="Please login to autofill" required/>
+
+    <h3>Select Date</h3>
+    <input readonly type="date" id="appointmentDate" min="" required/>
+
+    <h3>Select Time Slot</h3>
+    <div class="slots" id="slotContainer"></div>
+
+    <h3>Appointment Type</h3>
+    <select required id="appointmentType">
+      <option value="In-Person">In-Person</option>
+      <option value="Online">Online Consultation</option>
+    </select>
+
+    <h3>Reason for Visit</h3>
+    <textarea required id="appointmentReason" rows="3" placeholder="Briefly describe your issue..." required></textarea>
+
+    <button class="confirm-btn" onclick="confirmAppointment()">Confirm Appointment</button>
+  </div>
+</main>
+
+<script>
+  // Doctor data with slots
+  const doctors = {
+    jane: { name: "Dr. Jane Doe", dept: "Cardiology", time: "Mon–Fri | 9 AM – 5 PM", img: "cardiology.jpg", slots: ["09:00 AM","09:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","02:00 PM","02:30 PM","03:00 PM","03:30 PM","04:00 PM"] },
+    john: { name: "Dr. John Smith", dept: "Orthopedics", time: "Mon–Wed | 10 AM – 4 PM", img: "orthopedic .jpg", slots: ["10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM","02:00 PM","02:30 PM","03:00 PM","03:30 PM"] },
+    alice: { name: "Dr. Alice Brown", dept: "Dermatology", time: "Tue–Thu | 8 AM – 6 PM", img: "dermotology.jpg", slots: ["08:00 AM","08:30 AM","09:00 AM","09:30 AM","11:00 AM","11:30 AM","01:00 PM","01:30 PM","04:00 PM","04:30 PM","05:00 PM"] },
+    rahul: { name: "Dr. Rahul Kumar", dept: "Pediatrics", time: "Mon–Sat | 9 AM – 2 PM", img: "pediatric.jpg", slots: ["09:00 AM","09:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM","01:00 PM","01:30 PM"] },
+    sneha: { name: "Dr. Sneha Patel", dept: "Gynecology", time: "Mon–Fri | 11 AM – 6 PM", img: "gynocology.jpg", slots: ["11:00 AM","11:30 AM","12:30 PM","01:00 PM","02:00 PM","02:30 PM","04:00 PM","04:30 PM","05:00 PM","05:30 PM"] },
+    arjun: { name: "Dr. Arjun Verma", dept: "Neurology", time: "Wed–Sat | 10 AM – 4 PM", img: "neurology.jpg", slots: ["10:00 AM","10:30 AM","11:30 AM","12:00 PM","01:00 PM","01:30 PM","02:30 PM","03:00 PM"] },
+    meera: { name: "Dr. Meera Nair", dept: "ENT", time: "Mon–Fri | 10 AM – 3 PM", img: "ent .jpg", slots: ["10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM","01:00 PM","01:30 PM","02:00 PM","02:30 PM"] },
+    vikram: { name: "Dr. Vikram Shah", dept: "General Medicine", time: "Daily | 9 AM – 1 PM", img: "general medicine .jpg", slots: ["09:00 AM","09:30 AM","10:30 AM","11:00 AM","11:30 AM","12:30 PM"] }
+  };
+
+  // Get doctor ID from URL
+  const params = new URLSearchParams(window.location.search);
+  const doctorId = params.get("doctor");
+  const doc = doctors[doctorId];
+
+  if(doc) {
+    // Populate doctor info
+    document.getElementById("docName").innerText = doc.name;
+    document.getElementById("docDept").innerText = doc.dept;
+    document.getElementById("docTime").innerText = doc.time;
+    document.getElementById("docImg").src = doc.img;
+
+    // Populate available time slots
+    const slotContainer = document.getElementById("slotContainer");
+    doc.slots.forEach(time => {
+      const span = document.createElement("span");
+      span.className = "slot";
+      span.innerText = time;
+      span.onclick = () => {
+        document.querySelectorAll(".slot").forEach(s => s.classList.remove("selected"));
+        span.classList.add("selected");
+      };
+      slotContainer.appendChild(span);
+    });
+  }
+
+  // Set min date as today
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("appointmentDate").setAttribute("min", today);
+
+    // Auto-fill patient id (if available) and Confirm appointment
+  document.addEventListener('DOMContentLoaded', () => {
+    const storedId = localStorage.getItem('patientId');
+    if (storedId) {
+      const pidInput = document.getElementById('patientId');
+      if (pidInput) pidInput.value = storedId;
+    }
+  });
+
+    // Confirm appointment
+  function confirmAppointment() {
+    const date = document.getElementById("appointmentDate").value;
+    const slot = document.querySelector(".slot.selected")?.innerText;
+    const type = document.getElementById("appointmentType").value;
+    const reason = document.getElementById("appointmentReason").value;
+
+    if(!date || !slot || !type || !reason) {
+      alert("Please fill all fields and select a time slot!");
+      return;
+    }
+
+    // Get patient_id from localStorage (set during login/registration)
+    const patient_id = localStorage.getItem('patientId');
+    if (!patient_id) {
+      alert('Please login or register before booking an appointment.');
+      window.location.href = 'auth.html';
+      return;
+    }
+    const doctor_id = new URLSearchParams(window.location.search).get("doctor");
+
+    fetch("http://localhost:3000/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patient_id, doctor_id, appointment_date: date, appointment_time: slot, appointment_type: type, reason })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.message) alert(data.message);
+    })
+    .catch(err => console.error(err));
+}
+function confirmAppointment(){
+  alert("Your appointment is registered");
+  window.location.href="dashboard.html";
+}
+
+</script>
+<!-- Page data for dashboard (machine-readable summary) -->
+<script id="page-data" type="application/json">
+{
+  "upcoming_count": 2,
+  "upcoming": [
+    { "doctor": "Dr. Jane Doe", "dept": "Cardiology", "date": "12 Feb 2026", "time": "10:00 AM" },
+    { "doctor": "Dr. Rahul Kumar", "dept": "Pediatrics", "date": "15 Feb 2026", "time": "11:30 AM" }
+  ]
+}
+</script>
+</body>
+</html>

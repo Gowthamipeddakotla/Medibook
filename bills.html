@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bills | City Care Hospital</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#f4f9ff;
+  color:#1f2937;
+}
+
+/* ===== Header ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.2rem 3rem;
+  background:linear-gradient(135deg,#1e3a8a,#3b82f6);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(30,58,138,.35);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.logo img{
+  width:50px;
+  border-radius:10px;
+  background:#fff;
+  padding:6px;
+}
+
+nav a{
+  color:#eef2ff;
+  margin-left:1.8rem;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ===== Main ===== */
+main{
+  padding:4rem 9%;
+}
+
+/* ===== Overview Cards ===== */
+.overview{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2rem;
+  margin-bottom:3.5rem;
+}
+
+.overview-card{
+  background:#fff;
+  padding:1.8rem;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(37,99,235,.25);
+}
+
+.overview-card h3{
+  margin:0;
+  font-size:1rem;
+  color:#475569;
+}
+
+.overview-card p{
+  margin-top:.6rem;
+  font-size:1.5rem;
+  font-weight:700;
+  color:#1e3a8a;
+}
+
+/* ===== Bills Table ===== */
+.section-title{
+  font-size:2rem;
+  color:#1e40af;
+  margin-bottom:1.5rem;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 14px 30px rgba(37,99,235,.25);
+}
+
+th,td{
+  padding:1rem 1.2rem;
+  text-align:left;
+}
+
+th{
+  background:#e0ecff;
+  color:#1e3a8a;
+  font-size:.95rem;
+}
+
+td{
+  border-bottom:1px solid #e5edff;
+  font-size:.92rem;
+}
+
+/* ===== Status Badges ===== */
+.status{
+  padding:.3rem .7rem;
+  border-radius:20px;
+  font-size:.75rem;
+  font-weight:600;
+}
+
+.paid{
+  background:#dcfce7;
+  color:#166534;
+}
+
+.pending{
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+/* ===== Buttons ===== */
+.btn{
+  padding:.45rem .9rem;
+  border-radius:20px;
+  font-size:.75rem;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.pay{
+  background:#2563eb;
+  color:#fff;
+}
+
+.download{
+  background:#e0ecff;
+  color:#1e3a8a;
+}
+
+/* ===== Footer ===== */
+footer{
+  margin-top:4rem;
+  padding:1.5rem;
+  background:#e0ecff;
+  text-align:center;
+  font-size:.85rem;
+  color:#1e3a8a;
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+  <div class="logo">
+    <img src="healthcare.jpg" alt="Hospital Logo">
+    <h1>City Care Hospital</h1>
+  </div>
+
+    <nav>
+    
+    <a href="dashboard.html">Dashboard</a>
+    <a href="patient-home.html">Appointments</a>
+    <a href="reports.html">Reports</a>
+    <a href="prescription.html">Prescriptions</a>
+    <a href="bills.html">Bills</a>
+    <a href="homepg.html">Logout</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== Overview ===== -->
+<div class="overview">
+  <div class="overview-card">
+    <h3>Total Billed</h3>
+    <p>₹ 12,500</p>
+  </div>
+
+  <div class="overview-card">
+    <h3>Paid Amount</h3>
+    <p>₹ 8,000</p>
+  </div>
+
+  <div class="overview-card">
+    <h3>Pending Amount</h3>
+    <p>₹ 4,500</p>
+  </div>
+
+  <div class="overview-card">
+    <h3>Last Payment</h3>
+    <p>12 Jan 2026</p>
+  </div>
+</div>
+
+<!-- ===== Bills Table ===== -->
+<h2 class="section-title">Billing Details</h2>
+
+<table>
+  <tr>
+    <th>Bill ID</th>
+    <th>Type</th>
+    <th>Date</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <tr>
+    <td>#B1023</td>
+    <td>Consultation</td>
+    <td>10 Jan 2026</td>
+    <td>₹ 600</td>
+    <td><span class="status paid">Paid</span></td>
+    <td>
+      <button class="btn download">Download</button>
+    </td>
+  </tr>
+
+  <tr>
+    <td>#B1024</td>
+    <td>Laboratory</td>
+    <td>11 Jan 2026</td>
+    <td>₹ 2,300</td>
+    <td><span class="status pending">Pending</span></td>
+    <td>
+      <button class="btn pay">Pay Now</button>
+    </td>
+  </tr>
+
+  <tr>
+    <td>#B1025</td>
+    <td>Pharmacy</td>
+    <td>12 Jan 2026</td>
+    <td>₹ 1,600</td>
+    <td><span class="status paid">Paid</span></td>
+    <td>
+      <button class="btn download">Download</button>
+    </td>
+  </tr>
+</table>
+
+</main>
+
+<footer>
+  © 2026 City Care Hospital | Patient Billing Portal
+</footer>
+
+<!-- Page data for dashboard (machine-readable summary) -->
+<script id="page-data" type="application/json">
+{
+  "total_billed": 12500,
+  "paid": 8000,
+  "pending": 4500,
+  "pending_count": 1
+}
+</script>
+
+</body>
+</html>

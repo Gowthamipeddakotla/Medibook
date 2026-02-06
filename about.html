@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | City Care Hospital</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #eaf3ff, #f7fbff);
+      color: #1f2937;
+    }
+
+    /* ===== Header ===== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(30,58,138,0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.6px;
+    }
+
+    nav {
+      display: flex;
+       align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 6px 2px;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
+      transition: width 0.35s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .profile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #e0ecff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2563eb;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-icon:hover {
+      transform: scale(1.08);
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      padding: 4rem 9%;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      margin-bottom: 1.4rem;
+      color: #1e40af;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 70px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #3b82f6, #93c5fd);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about p {
+      line-height: 1.85;
+      color: #334155;
+      font-size: 1rem;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .about-images img {
+      width: 100%;
+      border-radius: 18px;
+      height: 180px;
+      object-fit: cover;
+      box-shadow: 0 12px 24px rgba(59,130,246,0.25);
+      transition: transform 0.4s ease;
+    }
+
+    .about-images img:hover {
+      transform: scale(1.05);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff, #f1f7ff);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(37,99,235,0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #93c5fd);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 22px 45px rgba(37,99,235,0.4);
+    }
+
+    .card h3 {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      color: #1e3a8a;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+
+    footer {
+      margin-top: 5rem;
+      padding: 1.6rem;
+      background: linear-gradient(90deg, #e0ecff, #f0f7ff);
+      color: #1e3a8a;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Header ===== -->
+ <header>
+  <div class="logo">
+    <img src="healthcare.jpg" alt="Hospital Logo">
+    <h1>City Care Hospital</h1>
+  </div>
+
+  <nav>
+    <a href="homepg.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="laboratory.html">Laboratory</a>
+    <a href="achivements.html">Achievements</a>
+    <a href="auth.html" class="profile-icon">👤</a>
+  </nav>
+</header>
+
+  <!-- ===== Main Content ===== -->
+  <main>
+    <h2 class="section-title">Hospital Overview</h2>
+
+    <section class="about">
+      <div>
+        <p>
+          Our hospital is dedicated to a Vision of becoming a regional leader in integrated healthcare
+          by blending compassionate patient care with cutting-edge medical technology.
+          Our Mission is to provide accessible, high-quality medical services through a
+          "patient-first" philosophy, ensuring that every individual benefits from the
+          precision of a Smart Digital Laboratory and the expertise of seasoned professionals
+          around the clock.
+        </p>
+
+        <p>
+          By offering 24/7 services, we ensure that critical diagnostics and emergency care
+          are always available when needed. NABL-compliant standards, strict sterilization
+          protocols, and continuous innovation help us deliver safe, accurate, and
+          personalized treatment.
+        </p>
+      </div>
+
+      <div class="about-images">
+        <img src="hospital.jpg" alt="Hospital Building">
+        <img src="lab.jpeg" alt="Laboratory">
+        <img src="doctors.jpg" alt="Doctors Team">
+        <img src="technology.webp" alt="Medical Technology">
+      </div>
+    </section>
+
+    <!-- Vision & Mission Cards -->
+    <h2 class="section-title">Vision & Mission</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To be a trusted healthcare provider delivering world-class medical services through excellence, innovation, and compassion.</p>
+      </div>
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To offer patient-centric care, ethical medical practices, continuous innovation, and affordable healthcare for all.</p>
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <h2 class="section-title">Our Core Values</h2>
+    <div class="cards">
+      <div class="card"><h3>Compassion</h3><p>We treat every patient with empathy, dignity, and respect.</p></div>
+      <div class="card"><h3>Integrity</h3><p>We uphold honesty and ethical standards in all medical practices.</p></div>
+      <div class="card"><h3>Excellence</h3><p>We strive for clinical excellence and continuous improvement.</p></div>
+      <div class="card"><h3>Innovation</h3><p>We adopt advanced technologies to improve patient outcomes.</p></div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="cards">
+      <div class="card"><h3>24×7 Emergency Care</h3><p>Round-the-clock emergency services with rapid response teams.</p></div>
+      <div class="card"><h3>Expert Specialists</h3><p>Highly qualified doctors across multiple specializations.</p></div>
+      <div class="card"><h3>Advanced Diagnostics</h3><p>Fully automated labs with accurate and fast reporting.</p></div>
+      <div class="card"><h3>Digital Healthcare</h3><p>Online OP booking, e-reports, and electronic medical records.</p></div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 City Care Multispeciality Hospital | All Rights Reserved
+  </footer>
+</body>
+</html>

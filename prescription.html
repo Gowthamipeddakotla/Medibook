@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prescriptions | City Care Hospital</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f9ff;
+      color: #1f2937;
+    }
+
+    /* ===== Header ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      box-shadow: 0 8px 20px rgba(30,58,138,0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: white;
+      padding: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: white;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Main ===== */
+    main {
+      padding: 3rem 7%;
+    }
+
+    h2 {
+      color: #1e40af;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ===== Active Prescription ===== */
+    .active-card {
+      background: linear-gradient(135deg, #ffffff, #eef4ff);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(37,99,235,0.25);
+      margin-bottom: 3rem;
+    }
+
+    .active-card h3 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+
+    .medicine-list {
+      margin-top: 1rem;
+    }
+
+    .medicine {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #dbeafe;
+      font-size: 0.95rem;
+    }
+
+    .medicine span {
+      color: #334155;
+    }
+
+    .note {
+      margin-top: 1rem;
+      background: #e0ecff;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .download-btn {
+      margin-top: 1.2rem;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      background: #1e40af;
+    }
+
+    /* ===== History Table ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #e0ecff;
+      color: #1e3a8a;
+    }
+
+    tr:not(:last-child) td {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .status {
+      font-weight: 600;
+    }
+
+    .active {
+      color: #16a34a;
+    }
+
+    .completed {
+      color: #2563eb;
+    }
+
+    /* ===== Footer ===== */
+footer{
+  margin-top:4rem;
+  padding:1.5rem;
+  background:#e0ecff;
+  text-align:center;
+  font-size:.85rem;
+  color:#1e3a8a;
+}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="healthcare.jpg">
+    <h1>City Care Hospital</h1>
+  </div>
+
+   <nav>
+   
+    <a href="dashboard.html">Dashboard</a>
+    <a href="patient-home.html">Appointments</a>
+    <a href="reports.html">Reports</a>
+    <a href="prescription.html">Prescriptions</a>
+    <a href="bills.html">Bills</a>
+    <a href="homepg.html">Logout</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Active Prescription -->
+  <h2>Current Prescription</h2>
+  <div class="active-card">
+    <h3>Dr. Jane Doe – Cardiology</h3>
+    <p><strong>Date:</strong> 28 Jan 2026</p>
+
+    <div class="medicine-list">
+      <div class="medicine">
+        <span>Paracetamol 500mg</span>
+        <span>Morning & Night – After Food</span>
+      </div>
+      <div class="medicine">
+        <span>Aspirin 75mg</span>
+        <span>Once Daily – After Food</span>
+      </div>
+      <div class="medicine">
+        <span>Atorvastatin 10mg</span>
+        <span>Night – Before Sleep</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Doctor Notes:</strong><br>
+      Avoid oily food. Complete the full course. Maintain regular exercise.
+    </div>
+
+    <button class="download-btn">Download Prescription (PDF)</button>
+  </div>
+
+  <!-- Prescription History -->
+  <h2>Prescription History</h2>
+
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Doctor</th>
+      <th>Department</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+    <tr>
+      <td>28 Jan 2026</td>
+      <td>Dr. Jane Doe</td>
+      <td>Cardiology</td>
+      <td class="status active">Active</td>
+      <td>View</td>
+    </tr>
+    <tr>
+      <td>12 Dec 2025</td>
+      <td>Dr. Alice Brown</td>
+      <td>Dermatology</td>
+      <td class="status completed">Completed</td>
+      <td>View</td>
+    </tr>
+    <tr>
+      <td>05 Oct 2025</td>
+      <td>Dr. John Smith</td>
+      <td>Orthopedics</td>
+      <td class="status completed">Completed</td>
+      <td>View</td>
+    </tr>
+  </table>
+
+</main>
+<footer>
+  © 2026 City Care Hospital | Digital Patient Reports
+</footer>
+
+<!-- Page data for dashboard (machine-readable summary) -->
+<script id="page-data" type="application/json">
+{
+  "active_count": 1,
+  "total": 3,
+  "active": [
+    {
+      "doctor": "Dr. Jane Doe",
+      "date": "28 Jan 2026",
+      "summary": "Paracetamol 500mg - Morning & Night"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

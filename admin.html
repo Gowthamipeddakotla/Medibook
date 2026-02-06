@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | City Care Hospital</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#f4f9ff;
+  color:#1f2937;
+  display:flex;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  width:250px;
+  background:linear-gradient(180deg,#1e3a8a,#2563eb);
+  color:#fff;
+  min-height:100vh;
+  padding:1.5rem;
+}
+.sidebar h2{
+  text-align:center;
+  margin-bottom:2rem;
+}
+.sidebar a{
+  display:block;
+  padding:12px 14px;
+  margin-bottom:10px;
+  color:#e0e7ff;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:600;
+}
+.sidebar a:hover{
+  background:rgba(255,255,255,.15);
+}
+
+/* ===== Main ===== */
+.main{
+  flex:1;
+}
+
+/* Header */
+header{
+  background:#fff;
+  padding:1.2rem 2.5rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+header h1{
+  margin:0;
+  color:#1e3a8a;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo img{
+  width:52px;
+  height:52px;
+  border-radius:12px;
+  background:#ffffff;
+  padding:6px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.admin{
+  font-weight:600;
+  color:#2563eb;
+}
+
+/* Content */
+.content{
+  padding:2.5rem;
+}
+
+/* Stats */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.5rem;
+  margin-bottom:2.5rem;
+}
+.stat{
+  background:#fff;
+  padding:1.5rem;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(37,99,235,.2);
+}
+.stat h3{
+  margin:0;
+  color:#1e40af;
+}
+.stat p{
+  font-size:2rem;
+  margin:.6rem 0 0;
+  font-weight:bold;
+  color:#2563eb;
+}
+
+/* Sections */
+.section{
+  margin-bottom:2.5rem;
+}
+.section h2{
+  color:#1e40af;
+  margin-bottom:1rem;
+}
+
+/* Cards */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.8rem;
+}
+.card{
+  background:#fff;
+  padding:1.6rem;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.card h3{
+  margin-top:0;
+  color:#1e3a8a;
+}
+.card p{
+  color:#475569;
+  font-size:.95rem;
+}
+.card button{
+  margin-top:1rem;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+.card button:hover{
+  background:linear-gradient(135deg,#1e40af,#2563eb);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Sidebar ===== -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+ 
+  <a href="#">Patients</a>
+  <a href="#" onclick="loadDoctors()">Doctors</a>
+  <a href="#">Appointments</a>
+  <a href="#">Reports</a>
+  <a href="#">Prescriptions</a>
+  <a href="#">Billing</a>
+  <a href="#">Departments</a>
+
+  <a href="homepg.html" onclick="adminLogout()">Logout</a>
+</div>
+
+<!-- ===== Main Content ===== -->
+<div class="main">
+
+<header>
+  <div class="logo">
+    <img src="healthcare.jpg" alt="Hospital Logo">
+    <h1>City Care Hospital</h1>
+  </div>
+  <div class="admin">Welcome, Admin 👨‍⚕️</div>
+</header>
+
+<!-- <script>
+  // Prevent access if not authenticated
+  if (sessionStorage.getItem('adminAuth') !== 'true') {
+    // not logged in as admin — redirect to admin login
+    window.location.href = 'admin-login.html';
+  }
+
+  function adminLogout() {
+    sessionStorage.removeItem('adminAuth');
+    window.location.href = 'homepg.html';
+  }
+</script> -->
+
+
+<div class="content">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <h3>Total Patients</h3>
+      <p>1,248</p>
+    </div>
+    <div class="stat">
+      <h3>Doctors</h3>
+      <p>38</p>
+    </div>
+    <div class="stat">
+      <h3>Appointments Today</h3>
+      <p>92</p>
+    </div>
+    <div class="stat">
+      <h3>Reports Uploaded</h3>
+      <p>317</p>
+    </div>
+  </div>
+
+  <!-- Management -->
+  <div class="section">
+    <h2>Management</h2>
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Patient Management</h3>
+        <p>View, add, update, and deactivate patient records.</p>
+        <button>Manage Patients</button>
+      </div>
+
+      <div class="card">
+        <h3>Doctor Management</h3>
+        <p>Manage doctor profiles, departments, and availability.</p>
+        <button>Manage Doctors</button>
+      </div>
+
+      <div class="card">
+        <h3>Appointment Control</h3>
+        <p>Monitor, reschedule, and cancel appointments.</p>
+        <button>View Appointments</button>
+      </div>
+
+      <div class="card">
+        <h3>Reports Management</h3>
+        <p>Upload, verify, assign, and manage patient lab reports.</p>
+        <button>Manage Reports</button>
+      </div>
+
+      <div class="card">
+        <h3>Billing & Payments</h3>
+        <p>Generate bills and track payment status.</p>
+        <button>View Billing</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+<!-- <script>
+function loadDoctors() {
+  fetch("http://localhost:3001/admin/doctors")
+    .then(res => res.json())
+    .then(data => {
+      const section = document.getElementById("doctorsSection");
+      const grid = document.getElementById("doctorsGrid");
+
+      section.style.display = "block";
+      grid.innerHTML = "";
+
+      if (data.length === 0) {
+        grid.innerHTML = "<p>No doctors found.</p>";
+        return;
+      }
+
+      data.forEach(doc => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <h3>${doc.name}</h3>
+          <p><strong>Department:</strong> ${doc.department}</p>
+          <p><strong>Availability:</strong> ${doc.availability}</p>
+          <p><small>Added on: ${new Date(doc.created_at).toLocaleDateString()}</small></p>
+          <button>Edit Doctor</button>
+        `;
+
+        grid.appendChild(card);
+      });
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Failed to load doctors");
+    });
+}
+</script> -->
+
+
+</body>
+</html>
+
